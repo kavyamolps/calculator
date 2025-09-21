@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULATOR</title>
+    <link rel="icon" href="https://cdn4.iconfinder.com/data/icons/visual-language-basic-set-1/128/a_calculate_calculator_learning_math_school_study-1024.png">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitcount+Grid+Double:wght@100..900&family=Bitcount+Ink:wght@100..900&family=Dancing+Script:wght@400..700&family=Federant&family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Merriweather:ital,opsz,wght@0,18..144,300..900;1,18..144,300..900&family=Mozilla+Headline:wght@200..700&family=Oswald:wght@200..700&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./style.css">
+    <style>
+        .fonttt{
+            font-family: "Bitcount Ink", system-ui;
+        }
+        .fonty{
+            font-family: "Bitcount Grid Double", system-ui;
+        }
+        .main1{
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(17px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .main2{
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(17px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        .main3{
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(7px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body style="background: #00ccff">
+    <div class="grid grid-cols-1 md:grid-cols-3 mt-10 font-semibold gap-4">
+        <div class="main"></div>
+        <div class="main1 mx-auto w-96 md:w-full border border-1">
+            <h1 class="text-center fonttt font-bold text-2xl md:text-3xl">CALCULATOR</h1>
+            <div class="m-2">
+                <input type="text" id="result" class="text-sm border bg-white border-gray-300 rounded-sm text-gray-900 block w-full p-2 text-right fonty" placeholder="0">
+            </div>
+            <div class="grid grid-cols-4 m-2 gap-3 fonttt">
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(7)">7</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(8)">8</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(9)">9</button>
+                <button type="button" class="p-1 rounded-sm main2 hover:bg-cyan-100" onclick="displayNumber('+')">&#43;</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(4)">4</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(5)">5</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(6)">6</button>
+                <button type="button" class="p-1 rounded-sm main2 hover:bg-cyan-100" onclick="displayNumber('-')">&#8722;</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(1)">1</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(2)">2</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(3)">3</button>
+                <button type="button" class="p-1 rounded-sm main2 hover:bg-cyan-100" onclick="displayNumber('*')">&#215;</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber('00')">00</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber(0)">0</button>
+                <button type="button" class="p-1 rounded-sm bg-gray-200 hover:bg-zinc-300" onclick="displayNumber('.')">.</button>
+                <button type="button" class="p-1 rounded-sm main2 hover:bg-cyan-100" onclick="displayNumber('/')">&#247;</button>
+                <button type="button" class="p-1 rounded-sm main2 hover:bg-cyan-100" onclick="clearBox()">AC</button>
+                <button type="button" class="p-1 rounded-sm main2 hover:bg-cyan-100" onclick="removelastitem()" style="color: rgb(104, 85, 121);"><i class="fa-solid fa-delete-left"></i></button>
+                <button type="button" class="p-1 rounded-sm main3  col-span-2 hover:bg-white" onclick="evaluateExp()">&#61;</button>
+            </div>
+        </div>
+        <div class="main"></div>
+    </div>
+</body>
+<script src="./scrpit.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+
+</html>
